@@ -133,7 +133,7 @@ public class ShopPricesPlugin extends Plugin {
     @Subscribe
     protected void onVarbitChanged(VarbitChanged event) {
         // Varbit ID: 6348
-        if (event.getVarpId() == SHOP_QUANTITY_VARP_ID) {
+        if (this.activeShop != null && event.getVarpId() == SHOP_QUANTITY_VARP_ID) {
             this.activeShop.quantityOption = ShopQuantity.getById(event.getValue());
             log.debug("Shop quantity option set to \"{}\". ({})", event.getValue(), this.activeShop.quantityOption.getOption());
         }
